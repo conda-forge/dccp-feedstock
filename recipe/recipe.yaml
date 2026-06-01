@@ -1,15 +1,15 @@
 context:
-  version: 1.0.5
+  version: "1.1.0"
 
 package:
   name: dccp
   version: ${{ version }}
 
 source:
-- url: https://pypi.org/packages/source/d/dccp/dccp-${{ version }}.tar.gz
-  sha256: b403e82bbd4ca9a2057ddda5888fe9f305eba64f245ae5045c0676879f93292c
-- url: https://raw.githubusercontent.com/cvxgrp/dccp/refs/heads/master/LICENSE
-  sha256: 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+  - url: https://pypi.org/packages/source/d/dccp/dccp-${{ version }}.tar.gz
+    sha256: 04fd80337a03fb2a2a3989a6ba0314e1df2b857be5324d57b7a7729e480ca4bb
+  - url: https://raw.githubusercontent.com/cvxgrp/dccp/refs/heads/master/LICENSE
+    sha256: 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
 
 build:
   number: 0
@@ -18,20 +18,20 @@ build:
 
 requirements:
   host:
-  - python ${{ python_min }}.*
-  - pip
+    - python ${{ python_min }}.*
+    - pip
   run:
-  - python >=${{ python_min }}
-  - cvxpy >=1.0
+    - python >=${{ python_min }}
+    - cvxpy >=1.0
   # required downstream
-  - cffi
+    - cffi
 
 tests:
-- python:
-    imports:
-    - dccp
-    pip_check: true
-    python_version: ${{ python_min }}.*
+  - python:
+      imports:
+        - dccp
+      pip_check: true
+      python_version: ${{ python_min }}.*
 
 about:
   homepage: http://github.com/cvxgrp/dccp/
